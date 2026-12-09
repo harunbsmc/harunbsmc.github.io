@@ -26,15 +26,15 @@
 }
 
 :root {
-  --bg:      #1b1e19;   /* moss charcoal */
-  --bg-deep: #161814;
-  --text:    #dcd4bf;   /* faded cream */
-  --muted:   #9d9a84;   /* khaki grey */
-  --faint:   #848672;   /* slate olive */
-  --moss:    #95a37a;   /* moss green */
-  --brass:   #c9a467;   /* tobacco / brass */
-  --rule:    #33372e;
-  --grid:    rgba(220, 212, 191, 0.028);
+  /* straw paper, sepia ink */
+  --bg:      #dccda3;   /* straw */
+  --text:    #2a2619;   /* sepia-black ink */
+  --muted:   #584f37;   /* faded ink */
+  --faint:   #5f5640;   /* pencil */
+  --moss:    #4a5830;   /* moss green */
+  --brass:   #7a4413;   /* tobacco brown */
+  --rule:    #bba976;
+  --grid:    rgba(92, 70, 28, 0.075);
 
   --serif: "CMU Concrete", "Iowan Old Style", Georgia, serif;
   --mono:  "Courier Prime", "Courier New", ui-monospace, monospace;
@@ -57,16 +57,17 @@ body {
   letter-spacing: 0;
   font-feature-settings: "kern", "liga";
   text-rendering: optimizeLegibility;
-  /* grid paper */
+  /* straw paper texture under a faint pencil grid */
   background-color: var(--bg);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    url("paper.svg");
+  background-size: 24px 24px, 24px 24px, 320px 320px;
   position: relative;
 }
 
-::selection { background: #4a5238; color: var(--text); }
+::selection { background: #c4b07a; color: var(--text); }
 
 /* topographic contours behind the header, fading into the page */
 .topo {
@@ -74,7 +75,8 @@ body {
   inset: 0 0 auto 0;
   height: 560px;
   background: url("topo.svg") center top / cover no-repeat;
-  opacity: 0.22;
+  opacity: 0.4;
+  filter: sepia(1) saturate(0.7) brightness(0.55);   /* contour lines in brown ink */
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
   pointer-events: none;
@@ -177,10 +179,10 @@ h1, .role, .log .what, .log .where { hyphens: manual; -webkit-hyphens: manual; }
 a {
   color: var(--brass);
   text-decoration: none;
-  border-bottom: 1px solid rgba(201, 164, 103, 0.28);
+  border-bottom: 1px solid rgba(122, 68, 19, 0.3);
   transition: border-color 0.15s, color 0.15s;
 }
-a:hover { color: #dcbb82; border-bottom-color: currentColor; }
+a:hover { color: #5a300a; border-bottom-color: currentColor; }
 
 .links {
   margin-top: 2rem;
