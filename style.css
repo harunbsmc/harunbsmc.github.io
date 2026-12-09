@@ -449,7 +449,7 @@ footer {
   --moss:    #a9b689;
   --brass:   #d4af6e;
   --rule:    #40463a;
-  --grid:    rgba(228, 220, 198, 0.022);
+  --grid:    rgba(228, 220, 198, 0.028);
 
   --band:        #181b11;   /* deep olive, darker than the page */
   --band-edge:   #0e100a;
@@ -457,7 +457,7 @@ footer {
   --selection:   #4d5640;
   --link-line:   rgba(212, 175, 110, 0.3);
   --link-hover:  #e8c98c;
-  --paper:       url("paper-dark.svg");
+  --paper:       url("paper-dark.svg");   /* soft mottling only, no grain */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -469,7 +469,7 @@ footer {
       --moss:    #a9b689;
       --brass:   #d4af6e;
       --rule:    #40463a;
-      --grid:    rgba(228, 220, 198, 0.022);
+      --grid:    rgba(228, 220, 198, 0.028);
 
       --band:        #181b11;   /* deep olive, darker than the page */
       --band-edge:   #0e100a;
@@ -477,7 +477,7 @@ footer {
       --selection:   #4d5640;
       --link-line:   rgba(212, 175, 110, 0.3);
       --link-hover:  #e8c98c;
-      --paper:       url("paper-dark.svg");
+      --paper:       url("paper-dark.svg");   /* soft mottling only, no grain */
   }
 }
 
