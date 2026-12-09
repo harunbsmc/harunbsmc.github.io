@@ -34,7 +34,7 @@
   --moss:    #4a5830;   /* moss green */
   --brass:   #7a4413;   /* tobacco brown */
   --rule:    #bba976;
-  --grid:    rgba(92, 70, 28, 0.075);
+  --grid:    rgba(92, 70, 28, 0.04);
 
   /* olive field-map band behind the name */
   --band:        #32371f;
@@ -83,8 +83,8 @@ body {
   overflow: hidden;
   background-color: var(--band);
   background-image:
-    linear-gradient(rgba(241, 233, 208, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(241, 233, 208, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(241, 233, 208, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 233, 208, 0.022) 1px, transparent 1px);
   background-size: 24px 24px;
   border-bottom: 1px solid var(--band-edge);
   box-shadow: inset 0 -1px 0 rgba(241, 233, 208, 0.08);
@@ -95,8 +95,8 @@ body {
   position: absolute;
   inset: 0;
   background: url("topo.svg") center top / cover no-repeat;
-  opacity: 0.16;
-  filter: brightness(1.6) saturate(0.5);   /* pale contour lines on the olive */
+  opacity: 0.09;
+  filter: brightness(1.5) saturate(0.5);   /* pale contour lines on the olive */
   pointer-events: none;
 }
 
@@ -239,7 +239,13 @@ a:hover { color: #5a300a; border-bottom-color: currentColor; }
 }
 .masthead .links a { color: var(--band-accent); }
 .masthead .links a:hover { color: var(--band-text); }
-.links a:hover { border-bottom: 1px solid currentColor; }
+/* underline drawn as text decoration, so hovering never changes the height */
+.links a:hover {
+  border-bottom: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
 
 h2 {
   font-family: var(--mono);
