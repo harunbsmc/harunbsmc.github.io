@@ -3,25 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#32371f">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#32371f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#262a1a" media="(prefers-color-scheme: dark)">
   <title>Harun Basmacı</title>
+  <meta name="description" content="Harun Basmacı, M.Sc. student in physics at Heidelberg University. Quantum field theory, anomalies and topological phases.">
+  <link rel="canonical" href="https://harunbsmc.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Harun Basmacı, M.Sc. student in physics at Heidelberg University. Quantum field theory, anomalies and topological phases.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+
+  <!-- link preview when the page is shared -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Harun Basmacı">
+  <meta property="og:description" content="M.Sc. student in physics at Heidelberg University. Quantum field theory, anomalies and topological phases.">
+  <meta property="og:url" content="https://harunbsmc.github.io/">
+  <meta property="og:image" content="https://harunbsmc.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Harun Basmacı, M.Sc. Physics Student at Heidelberg University">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- who this page is about, for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Harun Basmacı",
+    "url": "https://harunbsmc.github.io/",
+    "email": "mailto:hrnbsmc@gmail.com",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Heidelberg University" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ankara University" },
+    "knowsAbout": ["Quantum field theory", "Quantum anomalies", "Topological phases"],
+    "identifier": "https://orcid.org/0009-0003-6536-9036",
+    "sameAs": [
+      "https://orcid.org/0009-0003-6536-9036",
+      "https://inspirehep.net/authors/3085850",
+      "https://scholar.google.com/citations?user=6i1CnWQAAAAJ",
+      "https://github.com/harunbsmc"
+    ]
+  }
+  </script>
+
   <link rel="preload" href="fonts/cmu-concrete-500-roman.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- LaTeX: write $...$ inline and $$...$$ for display equations -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
+  <!-- LaTeX (KaTeX, served from this site): write $...$ inline and $$...$$ for display equations -->
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 
-  <link rel="stylesheet" href="style.css?v=11">
+  <!-- visitor counter (GoatCounter: no cookies) -->
+  <script data-goatcounter="https://harunbsmc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -128,6 +163,10 @@
             <span class="where"><i>Physica Scripta</i> 101, 335304
               <a href="https://arxiv.org/abs/2511.15765">arXiv</a>
               <a href="https://doi.org/10.1088/1402-4896/ae980e">doi</a></span>
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>Dirac fermions in 2+1 dimensions, coupled to Abelian gauge fields in multiply connected regions, develop a parity anomaly. Using the Fujikawa method, we show that this anomaly reproduces both the Aharonov–Bohm phase and the spin-dependent Aharonov–Casher phase. We also compute the induced topological currents, whose divergence-free form is a signature of the anomaly.</p>
+            </details>
           </div>
         </li>
         <li>
@@ -138,6 +177,10 @@
             <span class="where"><i>Open Physics</i> 24, 20250297
               <a href="https://ia.cr/2025/2090">IACR</a>
               <a href="https://doi.org/10.1515/phys-2025-0297">doi</a></span>
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>We build an ancilla-free quantum circuit for the lightweight Feistel block cipher MIBS, in its 64-bit and 80-bit key versions, and use it as the oracle of a Grover key search. Under the NIST MAXDEPTH framework the estimated attack costs are about $2^{94}$ and $2^{111}$, below the Level-1 threshold, so both versions are vulnerable to quantum key recovery.</p>
+            </details>
           </div>
         </li>
       </ol>

@@ -25,6 +25,24 @@
   src: url("fonts/cmu-concrete-700-roman.woff2") format("woff2");
 }
 
+/* Courier Prime (OFL), served from this site rather than Google Fonts */
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/courier-prime-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* straw paper, sepia ink */
   --bg:      #dccda3;   /* straw */
@@ -42,6 +60,11 @@
   --band-text:   #f1e9d0;
   --band-muted:  #dddcb9;
   --band-accent: #e6cd98;
+
+  --selection:   #c4b07a;
+  --link-line:   rgba(122, 68, 19, 0.3);
+  --link-hover:  #5a300a;
+  --paper:       url("paper.svg");
 
   --serif: "CMU Concrete", "Iowan Old Style", Georgia, serif;
   --mono:  "Courier Prime", "Courier New", ui-monospace, monospace;
@@ -69,12 +92,12 @@ body {
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-    url("paper.svg");
+    var(--paper);
   background-size: 24px 24px, 24px 24px, 320px 320px;
   position: relative;
 }
 
-::selection { background: #c4b07a; color: var(--text); }
+::selection { background: var(--selection); color: var(--text); }
 
 /* ---------- masthead: olive band with contour lines ---------- */
 
@@ -213,10 +236,10 @@ h1, .role, .log .what, .log .where { hyphens: manual; -webkit-hyphens: manual; }
 a {
   color: var(--brass);
   text-decoration: none;
-  border-bottom: 1px solid rgba(122, 68, 19, 0.3);
+  border-bottom: 1px solid var(--link-line);
   transition: border-color 0.15s, color 0.15s;
 }
-a:hover { color: #5a300a; border-bottom-color: currentColor; }
+a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
 
 .links {
   margin-top: 2rem;
@@ -339,6 +362,42 @@ h2::after {
   margin-top: 0.15rem;
 }
 
+/* expandable abstracts */
+.abstract { margin-top: 0.35rem; }
+.abstract summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  user-select: none;
+}
+.abstract summary::-webkit-details-marker { display: none; }
+.abstract summary::before {
+  content: "";
+  display: inline-block;
+  width: 0; height: 0;
+  margin-right: 0.45rem;
+  vertical-align: 0.08em;
+  border-left: 0.32rem solid currentColor;
+  border-top: 0.22rem solid transparent;
+  border-bottom: 0.22rem solid transparent;
+  transition: transform 0.15s;
+}
+.abstract[open] summary::before { transform: rotate(90deg); }
+.abstract summary:hover { color: var(--link-hover); }
+.abstract p {
+  margin: 0.5rem 0 0.2rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--rule);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 /* ---------- footer ---------- */
 
 footer {
@@ -374,5 +433,29 @@ footer {
   letter-spacing: 0;
   text-transform: none;
   margin-left: 0;
-  border-bottom: 1px solid rgba(122, 68, 19, 0.3);
+  border-bottom: 1px solid var(--link-line);
+}
+
+
+/* ---------- dark mode: follows the visitor's system setting ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #1b1e19;   /* moss charcoal */
+    --text:    #dcd4bf;   /* faded cream */
+    --muted:   #9d9a84;
+    --faint:   #848672;
+    --moss:    #95a37a;
+    --brass:   #c9a467;
+    --rule:    #33372e;
+    --grid:    rgba(220, 212, 191, 0.022);
+
+    --band:        #272b1b;
+    --band-edge:   #3a3f2b;
+
+    --selection:   #4a5238;
+    --link-line:   rgba(201, 164, 103, 0.3);
+    --link-hover:  #dcbb82;
+    --paper:       none;
+  }
 }

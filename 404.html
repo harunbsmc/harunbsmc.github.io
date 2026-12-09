@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#32371f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#262a1a" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <title>Off the map · Harun Basmacı</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/style.css?v=12">
+  <style>
+    /* this page lives at any address, so every path is absolute */
+    @font-face { font-family: "CMU Concrete"; font-weight: 400; font-display: swap; src: url("/fonts/cmu-concrete-500-roman.woff2") format("woff2"); }
+    @font-face { font-family: "CMU Concrete"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cmu-concrete-500-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
+    :root { --paper: url("/paper.svg"); }
+    @media (prefers-color-scheme: dark) { :root { --paper: none; } }
+    .topo { background-image: url("/topo.svg"); }
+    .lost { margin-top: 2.6rem; }
+    .lost .home {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="topo" aria-hidden="true"></div>
+    <div class="masthead-inner">
+      <p class="coords">?? ° N &nbsp;·&nbsp; ?? ° E</p>
+      <h1>Off the map</h1>
+      <p class="role">Error 404</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="lost">
+      <p>This page is not on the map. The address may be mistyped, or the page may have moved.</p>
+      <a class="home" href="/">Back to the main page</a>
+    </section>
+  </main>
+
+</body>
+</html>
