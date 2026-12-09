@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#32371f" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#262a1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#181b11" media="(prefers-color-scheme: dark)">
   <title>Harun Basmacı</title>
   <meta name="description" content="Harun Basmacı, M.Sc. student in physics at Heidelberg University. Quantum field theory, anomalies and topological phases.">
   <link rel="canonical" href="https://harunbsmc.github.io/">
@@ -56,14 +56,27 @@
   <!-- visitor counter (GoatCounter: no cookies) -->
   <script data-goatcounter="https://harunbsmc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-  <link rel="stylesheet" href="style.css?v=12">
+  <!-- apply a saved colour mode before the page is drawn -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
   <header class="masthead">
     <div class="topo" aria-hidden="true"></div>
     <div class="masthead-inner">
-      <p class="coords">49.41° N &nbsp;·&nbsp; 8.69° E</p>
+      <div class="topline">
+        <p class="coords">49.41° N &nbsp;·&nbsp; 8.69° E</p>
+        <button class="mode-switch" type="button">Dark</button>
+      </div>
       <h1>Harun Basmacı</h1>
       <p class="role">M.Sc. Physics Student · Ruprecht-Karls-Universität Heidelberg</p>
       <nav class="links">
@@ -192,5 +205,31 @@
     </footer>
 
   </main>
+
+  <script>
+    /* colour mode switch: remembers the choice, otherwise follows the system */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector(".mode-switch");
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      function mode() { return root.getAttribute("data-theme") || (mq.matches ? "dark" : "light"); }
+      function paint() {
+        var m = mode();
+        btn.textContent = m === "dark" ? "Light" : "Dark";
+        btn.setAttribute("aria-label", m === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) {
+          x.setAttribute("content", m === "dark" ? "#181b11" : "#32371f");
+        });
+      }
+      btn.addEventListener("click", function () {
+        var next = mode() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        paint();
+      });
+      if (mq.addEventListener) mq.addEventListener("change", paint);
+      paint();
+    })();
+  </script>
 </body>
 </html>

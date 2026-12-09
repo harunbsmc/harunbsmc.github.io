@@ -437,25 +437,75 @@ footer {
 }
 
 
-/* ---------- dark mode: follows the visitor's system setting ---------- */
+/* ---------- dark mode ----------
+   Follows the visitor's system setting, unless they chose a mode with the
+   switch in the header (stored as data-theme on <html>). */
+
+:root[data-theme="dark"] {
+  --bg:      #262a20;   /* moss night */
+  --text:    #e4dcc6;   /* cream */
+  --muted:   #aca78e;
+  --faint:   #93937c;
+  --moss:    #a9b689;
+  --brass:   #d4af6e;
+  --rule:    #40463a;
+  --grid:    rgba(228, 220, 198, 0.022);
+
+  --band:        #181b11;   /* deep olive, darker than the page */
+  --band-edge:   #0e100a;
+
+  --selection:   #4d5640;
+  --link-line:   rgba(212, 175, 110, 0.3);
+  --link-hover:  #e8c98c;
+  --paper:       url("paper-dark.svg");
+}
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:      #1b1e19;   /* moss charcoal */
-    --text:    #dcd4bf;   /* faded cream */
-    --muted:   #9d9a84;
-    --faint:   #848672;
-    --moss:    #95a37a;
-    --brass:   #c9a467;
-    --rule:    #33372e;
-    --grid:    rgba(220, 212, 191, 0.022);
+  :root:not([data-theme="light"]) {
+      --bg:      #262a20;   /* moss night */
+      --text:    #e4dcc6;   /* cream */
+      --muted:   #aca78e;
+      --faint:   #93937c;
+      --moss:    #a9b689;
+      --brass:   #d4af6e;
+      --rule:    #40463a;
+      --grid:    rgba(228, 220, 198, 0.022);
 
-    --band:        #272b1b;
-    --band-edge:   #3a3f2b;
+      --band:        #181b11;   /* deep olive, darker than the page */
+      --band-edge:   #0e100a;
 
-    --selection:   #4a5238;
-    --link-line:   rgba(201, 164, 103, 0.3);
-    --link-hover:  #dcbb82;
-    --paper:       none;
+      --selection:   #4d5640;
+      --link-line:   rgba(212, 175, 110, 0.3);
+      --link-hover:  #e8c98c;
+      --paper:       url("paper-dark.svg");
   }
 }
+
+/* mode switch, top right of the band */
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 1.1rem;
+}
+.topline .coords { margin: 0; }
+.mode-switch {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--band-accent);
+  line-height: inherit;
+}
+.mode-switch:hover {
+  color: var(--band-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.mode-switch:focus-visible { outline: 1px solid var(--band-accent); outline-offset: 3px; }

@@ -5,19 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#32371f" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#262a1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#181b11" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="noindex">
   <title>Off the map · Harun Basmacı</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="/style.css?v=12">
+  <!-- apply a saved colour mode before the page is drawn -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=15">
   <style>
     /* this page lives at any address, so every path is absolute */
     @font-face { font-family: "CMU Concrete"; font-weight: 400; font-display: swap; src: url("/fonts/cmu-concrete-500-roman.woff2") format("woff2"); }
     @font-face { font-family: "CMU Concrete"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cmu-concrete-500-italic.woff2") format("woff2"); }
     @font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("/fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
     :root { --paper: url("/paper.svg"); }
-    @media (prefers-color-scheme: dark) { :root { --paper: none; } }
     .topo { background-image: url("/topo.svg"); }
     .lost { margin-top: 2.6rem; }
     .lost .home {
