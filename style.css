@@ -226,7 +226,7 @@ h2::after {
 }
 .log li {
   display: grid;
-  grid-template-columns: 5.2rem 1fr;
+  grid-template-columns: 7rem 1fr;
   gap: 0 1rem;
   margin-bottom: 1.35rem;
 }
@@ -290,4 +290,14 @@ footer {
   .log .when { padding-top: 0; margin-bottom: 0.1rem; }
   .topo { height: 420px; }
   .links { gap: 0.4rem 0.8rem; }
+}
+
+/* supervisor names: ordinary links, not the small caps used for arXiv/doi */
+.log .where a.person {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-left: 0;
+  border-bottom: 1px solid rgba(122, 68, 19, 0.3);
 }
